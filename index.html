@@ -82,97 +82,80 @@
   </div>
 
   <main>
-    <!-- 1. STUNNING EDITORIAL SPLIT HERO SECTION -->
+    <!-- 1. FULL-BLEED CINEMATIC STAGE HERO SECTION -->
     <section class="hero" id="home">
-      <div class="hero-ambient-ring" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-split">
-          <!-- Left Editorial Column -->
-          <div class="hero-copy reveal">
-            <div class="hero-eyebrow-row">
-              <span class="hero-diamond" aria-hidden="true">✦</span>
-              <span>A Brand of <strong>Symronix Technologies</strong></span>
+      <div class="hero-bg-media" aria-hidden="true">
+        <img src="assets/hero-dancer.jpg" alt="Graceful semi-classical dancers performing in crimson and ivory silk under warm stage lights" />
+      </div>
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
+      <div class="hero-gold-edge" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-copy reveal">
+          <div class="hero-eyebrow-row">
+            <span class="hero-diamond" aria-hidden="true">✦</span>
+            <span>A Brand of <strong>Symronix Technologies</strong></span>
+            <span class="eyebrow-sep" aria-hidden="true">·</span>
+            <span class="eyebrow-season">Founding Season</span>
+          </div>
+
+          <h1 class="hero-display">
+            Where <span class="accent-word">Grace</span><br />
+            Meets Every<br />
+            Rhythm<span class="hero-dot">.</span>
+          </h1>
+
+          <p class="hero-subtitle-line" id="heroSubtitle">
+            Exclusively Semi-Classical Dance Coaching
+          </p>
+          <p class="hero-lead" id="heroDesc">
+            Sculptural mudras, expressive abhinaya, and lyrical footwork — guided 45–60 minute coaching crafted solely for kids, teens, and adults, in-studio and live online.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn-pill btn-gold open-trial-modal" type="button">
+              Enroll Now <span aria-hidden="true">→</span>
+            </button>
+            <a href="#coaching" class="btn-pill btn-frosted hero-secondary-btn">
+              Explore Modules
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>100%</strong>
+              <span>Semi-Classical Only</span>
             </div>
-
-            <h1 class="hero-display">
-              Where <span class="accent-word">Grace</span><br />
-              Meets Every<br />
-              Rhythm<span class="hero-dot">.</span>
-            </h1>
-
-            <p class="hero-subtitle-line" id="heroSubtitle">
-              Exclusively Semi-Classical Dance Coaching
-            </p>
-            <p class="hero-lead" id="heroDesc">
-              Sculptural mudras, expressive abhinaya, and lyrical footwork — guided 45–60 minute coaching crafted solely for kids, teens, and adults, in-studio and live online.
-            </p>
-
-            <div class="hero-actions">
-              <button class="btn-pill btn-gold open-trial-modal" type="button">
-                Enroll Now <span aria-hidden="true">→</span>
-              </button>
-              <a href="#coaching" class="btn-pill btn-outline">
-                Explore Modules
-              </a>
+            <div class="hero-metric-divider" aria-hidden="true"></div>
+            <div class="hero-metric">
+              <strong>Batch 01</strong>
+              <span>Founding Cohort Open</span>
             </div>
-
-            <div class="hero-metrics">
-              <div class="hero-metric">
-                <strong>100%</strong>
-                <span>Semi-Classical Only</span>
-              </div>
-              <div class="hero-metric-divider" aria-hidden="true"></div>
-              <div class="hero-metric">
-                <strong>5+ to Adult</strong>
-                <span>Dedicated Batches</span>
-              </div>
-              <div class="hero-metric-divider" aria-hidden="true"></div>
-              <div class="hero-metric">
-                <strong>Studio &amp; Live</strong>
-                <span>Flexible Coaching</span>
-              </div>
-            </div>
-
-            <div class="hero-track-indicator" id="personaStatusBadge">
-              <span class="track-dot" aria-hidden="true"></span>
-              <span>Track:</span>
-              <strong id="personaStatusLabel">All Learners (Kids, Teens &amp; Adults)</strong>
-              <button class="track-switch-link" id="heroSwitchBtn" type="button">Change</button>
+            <div class="hero-metric-divider" aria-hidden="true"></div>
+            <div class="hero-metric">
+              <strong>Studio &amp; Live</strong>
+              <span>Ages 5+ &amp; Adults</span>
             </div>
           </div>
 
-          <!-- Right Royal-Arch Visual Column -->
-          <div class="hero-showcase reveal">
-            <div class="hero-arch-halo" aria-hidden="true"></div>
-            <div class="hero-arch-frame">
-              <img src="assets/hero-dancer.jpg" alt="Graceful semi-classical dancers in crimson and ivory silk under warm stage lights" />
-              <div class="hero-arch-scrim"></div>
-
-              <!-- Compact Bottom Rhythm Bar -->
-              <div class="hero-arch-rhythm">
-                <button class="hero-play-btn" id="rhythmToggle" type="button" aria-label="Toggle rhythm beat visualizer">
-                  <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                </button>
-                <div class="waveform" id="heroWaveform">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-                <span class="hero-rhythm-text" id="rhythmText">8-Beat Keherwa</span>
-              </div>
-            </div>
-
-            <!-- Floating Circular Academy Crest Seal -->
-            <div class="hero-crest-seal" aria-hidden="true">
-              <img src="assets/logo.jpg" alt="Lasyataranga emblem" />
-            </div>
-
-            <!-- Floating Authentic Founding Batch Card -->
-            <div class="hero-quote-chip">
-              <div class="review-stars" style="letter-spacing:0.12em;font-size:0.68rem;font-weight:800;color:var(--gold);">FOUNDING SEASON</div>
-              <p>Now welcoming our very first semi-classical batch.</p>
-              <small>Admissions Open · Batch 01</small>
-            </div>
+          <div class="hero-track-indicator" id="personaStatusBadge">
+            <span class="track-dot" aria-hidden="true"></span>
+            <span>Track:</span>
+            <strong id="personaStatusLabel">All Learners (Kids, Teens &amp; Adults)</strong>
+            <button class="track-switch-link" id="heroSwitchBtn" type="button">Change</button>
           </div>
         </div>
+      </div>
+
+      <!-- Minimal Bottom-Right Rhythm Pill (clear of WhatsApp button) -->
+      <div class="hero-rhythm-corner">
+        <button class="hero-play-btn" id="rhythmToggle" type="button" aria-label="Toggle rhythm beat visualizer">
+          <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <div class="waveform" id="heroWaveform">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="hero-rhythm-text" id="rhythmText">8-Beat Keherwa</span>
       </div>
     </section>
 

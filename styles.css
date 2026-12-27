@@ -426,9 +426,13 @@ button {
   gap: 16px;
   padding: 8px 10px 8px 16px;
   border-radius: var(--radius-pill);
+  background: rgba(252, 246, 239, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(224, 168, 76, 0.42);
+  box-shadow: 0 12px 32px rgba(28, 2, 7, 0.22);
   transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
   pointer-events: auto;
-  border: 1px solid transparent;
 }
 
 .site-header.scrolled .nav-shell {
@@ -623,85 +627,119 @@ button {
 }
 
 /* ==========================================================================
-   Stunning Asymmetric Split-Screen Royal-Arch Hero Section
-   Fits gracefully inside desktop viewport above the fold!
+   Full-Bleed Cinematic Stage Hero (No Arch/Window Frame — Full Ensemble)
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: clamp(580px, 90vh, 780px);
   display: flex;
   align-items: center;
-  padding: 122px 0 64px;
+  padding: 108px 0 42px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 68% 65% at 78% 48%, rgba(224, 168, 76, 0.20) 0%, rgba(116, 0, 16, 0.05) 45%, transparent 72%),
-    radial-gradient(circle at 8% 20%, rgba(116, 0, 16, 0.06) 0%, transparent 38%),
-    var(--ivory);
+  background: #1B0306;
+  color: var(--white);
 }
 
-/* Delicate sweeping gold ring motif echoing logo brush arc */
-.hero-ambient-ring {
+.hero-bg-media {
   position: absolute;
-  right: -120px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 720px;
-  height: 720px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(193, 116, 14, 0.16);
-  box-shadow: inset 0 0 0 42px rgba(224, 168, 76, 0.03);
-  pointer-events: none;
+  inset: 0;
   z-index: 0;
 }
 
-.hero-split {
-  display: grid;
-  grid-template-columns: 1.06fr 0.94fr;
-  gap: 56px;
-  align-items: center;
-  position: relative;
+.hero-bg-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 82% 24%;
+  filter: contrast(1.04) saturate(1.06);
+  transform: scale(1.015);
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
   z-index: 1;
+  background:
+    linear-gradient(96deg,
+      rgba(26, 2, 6, 0.94) 0%,
+      rgba(44, 4, 10, 0.86) 36%,
+      rgba(44, 4, 10, 0.44) 60%,
+      rgba(24, 2, 6, 0.14) 100%),
+    linear-gradient(180deg,
+      rgba(24, 2, 6, 0.42) 0%,
+      rgba(24, 2, 6, 0.04) 28%,
+      rgba(24, 2, 6, 0.10) 76%,
+      rgba(24, 2, 6, 0.62) 100%);
+  pointer-events: none;
+}
+
+.hero-gold-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 3;
+  background: linear-gradient(90deg, var(--maroon-dark), var(--gold-bright), var(--gold-light), var(--gold-warm), var(--maroon-dark));
+  opacity: 0.85;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
 }
 
 .hero-copy {
-  max-width: 600px;
+  max-width: 590px;
 }
 
 .hero-eyebrow-row {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   padding: 7px 16px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #FFFFFF, var(--gold-pale));
-  border: 1px solid var(--gold-border-strong);
-  box-shadow: 0 6px 20px rgba(193, 116, 14, 0.12);
-  font-size: 0.74rem;
+  background: rgba(34, 2, 6, 0.56);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(246, 227, 184, 0.40);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--maroon-dark);
-  margin-bottom: 24px;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .hero-eyebrow-row strong {
-  color: var(--maroon);
+  color: #FFFFFF;
   font-weight: 800;
 }
 
 .hero-diamond {
-  color: var(--gold);
-  font-size: 0.85rem;
+  color: var(--gold-bright);
+  font-size: 0.84rem;
+}
+
+.eyebrow-sep {
+  opacity: 0.5;
+}
+
+.eyebrow-season {
+  color: var(--gold-bright);
 }
 
 .hero-display {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 5.7vw, 5.15rem);
+  font-size: clamp(2.65rem, 4.9vw, 4.65rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.035em;
-  color: var(--maroon-deep);
-  margin-bottom: 22px;
+  color: var(--white);
+  margin-bottom: 14px;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .hero-display .accent-word {
@@ -710,8 +748,8 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 700;
-  font-size: 1.14em;
-  color: var(--maroon);
+  font-size: 1.15em;
+  color: var(--gold-light);
   letter-spacing: -0.01em;
   padding-right: 4px;
 }
@@ -723,31 +761,31 @@ button {
   left: -4px;
   right: -2px;
   bottom: -2px;
-  height: 11px;
-  border-bottom: 3.5px solid var(--gold-warm);
+  height: 10px;
+  border-bottom: 3.5px solid var(--gold-bright);
   border-radius: 50%;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .hero-dot {
-  color: var(--gold-warm);
+  color: var(--gold-bright);
 }
 
 .hero-subtitle-line {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--maroon);
+  letter-spacing: 0.02em;
+  color: var(--gold-light);
   margin-bottom: 10px;
 }
 
 .hero-lead {
-  font-size: 1.03rem;
-  line-height: 1.7;
-  color: var(--ink-muted);
-  max-width: 520px;
-  margin-bottom: 30px;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: rgba(252, 246, 239, 0.86);
+  max-width: 500px;
+  margin-bottom: 22px;
 }
 
 .hero-actions {
@@ -755,7 +793,7 @@ button {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 34px;
+  margin-bottom: 22px;
 }
 
 .hero-actions .btn-pill {
@@ -763,62 +801,74 @@ button {
   font-size: 0.95rem;
 }
 
+.hero-secondary-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border: 1.5px solid rgba(246, 227, 184, 0.46);
+}
+
+.hero-secondary-btn:hover {
+  background: rgba(252, 246, 239, 0.22);
+  border-color: var(--gold-light);
+}
+
 .hero-metrics {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 22px;
-  padding: 18px 0;
-  border-top: 1px solid var(--gold-border-strong);
-  border-bottom: 1px solid var(--gold-border);
-  margin-bottom: 18px;
+  gap: 20px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(246, 227, 184, 0.28);
+  border-bottom: 1px solid rgba(246, 227, 184, 0.20);
+  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 
 .hero-metric strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 800;
-  color: var(--maroon-deep);
+  color: var(--gold-light);
   line-height: 1.15;
 }
 
 .hero-metric span {
-  font-size: 0.78rem;
-  color: var(--ink-subtle);
+  font-size: 0.76rem;
+  color: rgba(252, 246, 239, 0.76);
   font-weight: 500;
 }
 
 .hero-metric-divider {
   width: 1px;
-  height: 30px;
-  background: var(--gold-border-strong);
+  height: 28px;
+  background: rgba(246, 227, 184, 0.28);
 }
 
 .hero-track-indicator {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
+  font-size: 0.82rem;
+  color: rgba(252, 246, 239, 0.80);
+  flex-wrap: wrap;
 }
 
 .track-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--gold-warm);
-  box-shadow: 0 0 0 4px rgba(200, 134, 44, 0.2);
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 4px rgba(224, 168, 76, 0.25);
 }
 
 .hero-track-indicator strong {
-  color: var(--maroon);
+  color: var(--white);
 }
 
 .track-switch-link {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--gold-light);
   text-decoration: underline;
   text-underline-offset: 3px;
   margin-left: 4px;
@@ -826,133 +876,25 @@ button {
 }
 
 .track-switch-link:hover {
-  color: var(--maroon);
+  color: var(--gold-bright);
 }
 
-/* Right Royal-Arch Visual Column */
-.hero-showcase {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 14px 18px 26px;
-}
-
-.hero-arch-halo {
+/* Minimal Rhythm Bar anchored cleanly at bottom-right (away from WhatsApp FAB) */
+.hero-rhythm-corner {
   position: absolute;
-  inset: 0 26px 12px 6px;
-  border-radius: 300px 300px 38px 38px;
-  background: linear-gradient(155deg, #ECC067 0%, var(--gold-warm) 45%, var(--maroon) 100%);
-  opacity: 0.92;
-  transform: rotate(2.4deg);
-  box-shadow: 0 28px 68px rgba(116, 0, 16, 0.26);
-  z-index: 0;
-}
-
-.hero-arch-frame {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 500px;
-  aspect-ratio: 4 / 4.75;
-  border-radius: 280px 280px 28px 28px;
-  overflow: hidden;
-  border: 3px solid rgba(252, 246, 239, 0.92);
-  box-shadow: var(--shadow-lg);
-  background: var(--maroon-velvet);
-}
-
-.hero-arch-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 26%;
-  transition: transform 0.9s var(--ease-out);
-}
-
-.hero-arch-frame:hover img {
-  transform: scale(1.045);
-}
-
-.hero-arch-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(58, 3, 9, 0.08) 0%, rgba(34, 2, 6, 0.02) 52%, rgba(34, 2, 6, 0.72) 100%);
-  pointer-events: none;
-}
-
-/* Circular Lasyataranga Crest Seal pinned on top-left shoulder of the arch */
-.hero-crest-seal {
-  position: absolute;
-  top: 44px;
-  left: 0;
-  z-index: 3;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--ivory-card);
-  border: 2.5px solid var(--gold-warm);
-  padding: 5px;
-  box-shadow: 0 14px 36px rgba(74, 4, 14, 0.20);
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-.hero-crest-seal img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* Compact Floating Quote Card on bottom-right corner */
-.hero-quote-chip {
-  position: absolute;
-  right: -6px;
-  bottom: 44px;
-  z-index: 3;
-  background: rgba(255, 252, 247, 0.96);
-  backdrop-filter: blur(14px);
-  border: 1.5px solid var(--gold-border-strong);
-  border-radius: var(--radius-md);
-  padding: 13px 16px;
-  max-width: 215px;
-  box-shadow: var(--shadow-md);
-  animation: floatSlow 6.8s ease-in-out infinite reverse;
-}
-
-.hero-quote-chip .review-stars {
-  font-size: 0.76rem;
-  margin-bottom: 3px;
-}
-
-.hero-quote-chip p {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--maroon-deep);
-  line-height: 1.38;
-  margin-bottom: 5px;
-}
-
-.hero-quote-chip small {
-  font-size: 0.7rem;
-  color: var(--maroon);
-  font-weight: 700;
-}
-
-/* Sleek Rhythm Bar inside arch bottom */
-.hero-arch-rhythm {
-  position: absolute;
-  left: 18px;
-  bottom: 18px;
+  right: 92px;
+  bottom: 28px;
   z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(34, 2, 6, 0.80);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(246, 227, 184, 0.38);
-  padding: 7px 14px 7px 7px;
+  background: rgba(28, 2, 6, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(246, 227, 184, 0.36);
+  padding: 7px 16px 7px 7px;
   border-radius: var(--radius-pill);
   color: var(--white);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
 .hero-play-btn {
@@ -2891,16 +2833,22 @@ button {
     display: inline-flex;
   }
   .hero {
-    min-height: auto;
-    padding: 112px 0 56px;
+    min-height: 580px;
+    padding: 118px 0 88px;
   }
-  .hero-split {
-    grid-template-columns: 1fr;
-    gap: 48px;
-    text-align: center;
+  .hero-bg-media img {
+    object-position: 62% 24%;
+  }
+  .hero-bg-overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(28, 2, 7, 0.72) 0%,
+        rgba(38, 3, 9, 0.78) 56%,
+        rgba(22, 2, 5, 0.92) 100%);
   }
   .hero-copy {
     margin: 0 auto;
+    text-align: center;
   }
   .hero-lead {
     margin-left: auto;
@@ -2911,19 +2859,11 @@ button {
   .hero-track-indicator {
     justify-content: center;
   }
-  .hero-showcase {
-    max-width: 460px;
-    margin: 0 auto;
-  }
-  .hero-crest-seal {
-    width: 78px;
-    height: 78px;
-    top: 26px;
-    left: 2px;
-  }
-  .hero-quote-chip {
-    right: -4px;
-    bottom: 24px;
+  .hero-rhythm-corner {
+    left: 50%;
+    right: auto;
+    bottom: 20px;
+    transform: translateX(-50%);
   }
   .three-col-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2942,9 +2882,9 @@ button {
 }
 
 @media (max-width: 860px) {
-  .hero-quote-chip,
-  .hero-ambient-ring,
-  .hero-metric-divider {
+  .hero-metric-divider,
+  .eyebrow-sep,
+  .eyebrow-season {
     display: none;
   }
   .hero-metrics {
@@ -2995,6 +2935,33 @@ button {
   }
   .nav-brand-text {
     display: none;
+  }
+  .hero-eyebrow-row {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+  }
+  .hero-metric strong {
+    font-size: 0.92rem;
+  }
+  .hero-metric span {
+    font-size: 0.68rem;
+  }
+  .floating-utils {
+    right: 14px;
+    bottom: 14px;
+  }
+  .fab-whatsapp {
+    width: 48px;
+    height: 48px;
   }
   .brand-endorsement-pill {
     flex-direction: column;
