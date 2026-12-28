@@ -4,16 +4,16 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
-     1. Preloader dismissal + auto-open "Who are we teaching?" popup once/session
+     1. Preloader dismissal + auto-open New Year Offer popup once/session
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('preloader');
   setTimeout(() => {
     preloader?.classList.add('hidden');
-    if (!sessionStorage.getItem('lt_persona_seen')) {
+    if (!sessionStorage.getItem('lt_offer_seen')) {
       setTimeout(() => {
         if (!document.querySelector('.modal-backdrop.open')) {
-          openModal('personaModal');
-          sessionStorage.setItem('lt_persona_seen', '1');
+          openModal('offerModal');
+          sessionStorage.setItem('lt_offer_seen', '1');
         }
       }, 380);
     }
@@ -130,6 +130,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('openPersonaNav')?.addEventListener('click', () => openModal('personaModal'));
   document.getElementById('openPersonaStrip')?.addEventListener('click', () => openModal('personaModal'));
   document.getElementById('heroSwitchBtn')?.addEventListener('click', () => openModal('personaModal'));
+
+  document.getElementById('claimOfferBtn')?.addEventListener('click', () => {
+    closeModal('offerModal');
+    setAdmissionTab('quick');
+    document.getElementById('trialReadyBox')?.setAttribute('hidden', '');
+    openModal('trialModal');
+    showToast('New Year Offer (₹1,199/month) applied — enroll before 7 Jan!');
+  });
 
   /* ------------------------------------------------------------------------
      6. Persona Personalisation State

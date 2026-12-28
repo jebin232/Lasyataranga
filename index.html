@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
 
@@ -418,7 +418,11 @@
             </ul>
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
               <button class="btn-pill btn-gold open-trial-modal" type="button">View Batch Options →</button>
-              <span style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--gold-pale);border:1px solid var(--gold-border-strong);font-size:0.9rem;font-weight:700;color:var(--maroon);">Fees: ₹1,500 / month</span>
+              <span class="fee-offer-pill">
+                <span class="fee-old">₹1,500</span>
+                <strong>₹1,199 / month</strong>
+                <span class="fee-tag">Till 7 Jan</span>
+              </span>
             </div>
           </div>
         </div>
@@ -834,8 +838,8 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9"/></svg>
               </div>
               <div>
-                <small>Monthly Fee</small>
-                <p>₹1,500 / month</p>
+                <small>Monthly Fee · New Year Offer</small>
+                <p><span class="fee-old-inline">₹1,500</span> <strong style="color:var(--maroon);">₹1,199 / month</strong><br /><span style="font-size:0.82rem;color:var(--gold);font-weight:600;">New Year Offer valid till 7 January 2027</span></p>
               </div>
             </div>
 
@@ -959,7 +963,7 @@
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                Classes start on <strong>Saturday, 16 January 2027</strong> and run on <strong>Saturdays &amp; Sundays only</strong>: <strong>Class 1 (7:00–8:00 AM)</strong> and <strong>Class 2 (8:00–9:00 AM)</strong>. Each session is 60 minutes, and the monthly fee is <strong>₹1,500 per month</strong>. Reach out at <strong data-phone-display>+91 861•• ••001</strong> <button type="button" class="inline-reveal-btn" data-reveal-phone>(reveal)</button> or <strong>lasyatarangadanceacademy@gmail.com</strong> for enrollment and payment details.
+                Classes start on <strong>Saturday, 16 January 2027</strong> and run on <strong>Saturdays &amp; Sundays only</strong>: <strong>Class 1 (7:00–8:00 AM)</strong> and <strong>Class 2 (8:00–9:00 AM)</strong>. Each session is 60 minutes. Regular fee is <span class="fee-old-inline">₹1,500</span> — with our <strong>New Year Offer: ₹1,199 per month</strong> (valid only till <strong>7 January 2027</strong>). Reach out at <strong data-phone-display>+91 861•• ••001</strong> <button type="button" class="inline-reveal-btn" data-reveal-phone>(reveal)</button> or <strong>lasyatarangadanceacademy@gmail.com</strong> for enrollment details.
               </div>
             </div>
           </div>
@@ -1079,7 +1083,39 @@
     </button>
   </div>
 
-  <!-- Persona Picker Modal (Auto-opens on first visit with photos!) -->
+  <!-- New Year Offer Auto-Popup (replaces Who Are We Teaching auto-popup!) -->
+  <div class="modal-backdrop" id="offerModal" aria-hidden="true">
+    <div class="modal-dialog offer-modal-dialog">
+      <button class="modal-close" data-close-modal="offerModal" aria-label="Close">×</button>
+      <div class="offer-modal-media">
+        <img src="assets/founder-portrait.jpg?v=2" alt="Lasyataranga Dance Academy semi-classical dancer" />
+        <div class="offer-modal-scrim"></div>
+        <span class="offer-modal-ribbon">
+          <svg width="16" height="11" viewBox="0 0 40 24" fill="currentColor" aria-hidden="true"><path d="M20 2c3.5 5 5 10 0 18-5-8-3.5-13 0-18zM6 12c6 0 10 3 13 8-7 1-11-2-13-8zm28 0c-2 6-6 9-13 8 3-5 7-8 13-8z"/></svg>
+          New Year Offer · Till 7 Jan 2027
+        </span>
+      </div>
+      <div class="offer-modal-body">
+        <h3 class="display-md" style="font-size:1.85rem;color:var(--maroon-deep);">Start 2027 With Grace.</h3>
+        <p style="color:var(--ink-muted);font-size:0.92rem;margin-top:6px;">Enroll early in our exclusive <strong>Semi-Classical Dance</strong> weekend batch before <strong>7 January 2027</strong>:</p>
+        <div class="offer-price-box">
+          <span class="offer-price-old">₹1,500</span>
+          <span class="offer-price-new">₹1,199</span>
+          <span class="offer-price-mo">/ month</span>
+        </div>
+        <ul class="offer-perks">
+          <li><strong>Starts 16 Jan 2027</strong> · Saturdays &amp; Sundays only</li>
+          <li><strong>Class 1:</strong> 7:00–8:00 AM · <strong>Class 2:</strong> 8:00–9:00 AM</li>
+          <li><strong>Offline Studio</strong> (Ramamurthy Nagar) · Online Also Available</li>
+          <li>Kids (5+), Teens &amp; Adults · Beginners Welcome</li>
+        </ul>
+        <button class="btn-pill btn-gold" id="claimOfferBtn" type="button" style="width:100%;font-size:0.98rem;padding:15px 24px;">Claim ₹1,199 Offer &amp; Enroll →</button>
+        <button class="offer-later-btn" data-close-modal="offerModal" type="button">Maybe later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persona Picker Modal (manual open via refresh icon / Personalise button) -->
   <div class="modal-backdrop" id="personaModal" aria-hidden="true">
     <div class="modal-dialog persona-modal-dialog">
       <button class="modal-close" data-close-modal="personaModal" aria-label="Close">×</button>
@@ -1119,7 +1155,7 @@
       <h3 class="display-md" style="font-size:1.85rem;">Enroll at Lasyataranga</h3>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 16px;">
         <div class="selected-track-pill" id="modalTrackBadge" style="margin:0;">Selected Track: <strong>All Learners</strong></div>
-        <div class="selected-track-pill" style="margin:0;">Fees: <strong>₹1,500 / month</strong></div>
+        <div class="selected-track-pill" style="margin:0;"><span class="fee-old-inline">₹1,500</span>&nbsp;<strong>₹1,199 / month</strong>&nbsp;<span style="color:var(--gold);font-weight:700;">(Till 7 Jan)</span></div>
       </div>
 
       <div class="modal-tabs" role="tablist">
@@ -1195,6 +1231,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

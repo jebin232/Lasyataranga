@@ -71,6 +71,8 @@ html {
   background-color: var(--ivory);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -78,8 +80,14 @@ body {
   background-color: var(--ivory);
   color: var(--ink);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   position: relative;
+}
+
+main {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Warm silk-ivory & subtle lotus aura matching logo background */
@@ -2185,7 +2193,7 @@ button {
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px;
   align-items: stretch;
 }
@@ -2196,6 +2204,8 @@ button {
   padding: 38px;
   border: 1.5px solid var(--gold-border-strong);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-row {
@@ -2204,6 +2214,12 @@ button {
   gap: 14px;
   padding: 15px 0;
   border-bottom: 1px solid rgba(193, 116, 14, 0.16);
+  min-width: 0;
+}
+
+.contact-row > div:not(.contact-icon) {
+  min-width: 0;
+  flex: 1;
 }
 
 .contact-row:last-of-type {
@@ -2238,12 +2254,19 @@ button {
   font-size: 1rem;
   font-weight: 600;
   color: var(--maroon-deep);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .form-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-top: 18px;
+}
+
+.form-field {
+  min-width: 0;
 }
 
 .form-field label {
@@ -2925,6 +2948,161 @@ button {
   color: var(--ink-muted);
 }
 
+/* New Year Offer Pill & Strikethrough Prices */
+.fee-offer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-pale);
+  border: 1.5px solid var(--gold-border-strong);
+  font-size: 0.9rem;
+  color: var(--maroon);
+  flex-wrap: wrap;
+}
+
+.fee-old,
+.fee-old-inline {
+  position: relative;
+  display: inline-block;
+  color: #8C4A52;
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-color: #A00018;
+  text-decoration-thickness: 2px;
+}
+
+.fee-tag {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--maroon);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* New Year Offer Auto-Popup Modal */
+.offer-modal-dialog {
+  max-width: 480px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.offer-modal-dialog .modal-close {
+  z-index: 5;
+  background: rgba(252, 246, 239, 0.94);
+}
+
+.offer-modal-media {
+  position: relative;
+  width: 100%;
+  height: 235px;
+  overflow: hidden;
+  background: var(--maroon-velvet);
+}
+
+.offer-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.offer-modal-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(34, 2, 6, 0.14) 0%, rgba(34, 2, 6, 0.78) 100%);
+}
+
+.offer-modal-ribbon {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--maroon-mid), var(--maroon));
+  border: 1px solid rgba(246, 227, 184, 0.65);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.offer-modal-body {
+  padding: 24px 26px 22px;
+  text-align: center;
+}
+
+.offer-price-box {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px auto 14px;
+  padding: 10px 26px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #ECC067, var(--gold-warm));
+  border: 2px solid rgba(252, 235, 190, 0.9);
+  box-shadow: var(--shadow-gold);
+}
+
+.offer-price-old {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #6B1A22;
+  text-decoration: line-through;
+  text-decoration-color: #9E0016;
+  text-decoration-thickness: 2.5px;
+}
+
+.offer-price-new {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--maroon-deep);
+  line-height: 1;
+}
+
+.offer-price-mo {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--maroon-dark);
+}
+
+.offer-perks {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.offer-perks strong {
+  color: var(--maroon);
+}
+
+.offer-later-btn {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.offer-later-btn:hover {
+  color: var(--maroon);
+}
+
 /* ==========================================================================
    Floating Utilities
    ========================================================================== */
@@ -3135,6 +3313,8 @@ button {
   color: var(--gold);
   font-size: 0.96rem;
   font-weight: 800;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .legal-section p {
@@ -3270,7 +3450,7 @@ button {
   .heritage-card,
   .flexible-card,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
   .footer-grid {
@@ -3359,6 +3539,13 @@ button {
   .fab-whatsapp {
     width: 48px;
     height: 48px;
+  }
+  .testimonial-card {
+    width: min(300px, 82vw);
+    padding: 20px;
+  }
+  .offer-modal-body {
+    padding: 20px 18px 18px;
   }
   .brand-endorsement-pill {
     flex-direction: column;
