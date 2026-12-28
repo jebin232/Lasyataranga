@@ -463,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Official Google Admission Form pre-fill helper (also offered after saving!)
-  const GOOGLE_FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfFHhwhcutx6MYKNOyzD4Tof6nCEQbWzjexa09ArC0r-6catw/viewform';
+  const GOOGLE_FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSegayblh0LcVa7gwH1LRIumNXJR0n76Z7z3Tu-qSc1d3NZWvg/viewform';
   const ENTRY = {
     name: 'entry.1352913978',
     phone: 'entry.1058826591',
