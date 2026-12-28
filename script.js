@@ -4,11 +4,19 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
-     1. Preloader dismissal
+     1. Preloader dismissal + auto-open "Who are we teaching?" popup once/session
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('preloader');
   setTimeout(() => {
     preloader?.classList.add('hidden');
+    if (!sessionStorage.getItem('lt_persona_seen')) {
+      setTimeout(() => {
+        if (!document.querySelector('.modal-backdrop.open')) {
+          openModal('personaModal');
+          sessionStorage.setItem('lt_persona_seen', '1');
+        }
+      }, 380);
+    }
   }, 650);
 
   /* ------------------------------------------------------------------------
@@ -39,9 +47,12 @@ document.addEventListener('DOMContentLoaded', () => {
     header?.classList.toggle('scrolled', y > 36);
     scrollTopBtn?.classList.toggle('visible', y > 420);
 
+    // Sort by actual vertical position on page so active pill never skips a section
+    const ordered = [...sections].sort((a, b) => a.offsetTop - b.offsetTop);
     let activeId = 'home';
-    for (const sec of sections) {
-      if (y >= sec.offsetTop - 160) activeId = sec.id;
+    for (const sec of ordered) {
+      const top = sec.getBoundingClientRect().top + y;
+      if (y + 180 >= top) activeId = sec.id;
     }
     navLinks.forEach(link => {
       link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
@@ -127,24 +138,48 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroDesc = document.getElementById('heroDesc');
   const personaStatusLabel = document.getElementById('personaStatusLabel');
   const trialTrackSelect = document.getElementById('tTrack');
+  const modalTrackBadge = document.getElementById('modalTrackBadge');
+
+  // Switch between Quick Inquiry & embedded Full Google Form tabs
+  const modalTabs = document.querySelectorAll('.modal-tab');
+  const paneQuick = document.getElementById('paneQuick');
+  const paneFull = document.getElementById('paneFull');
+  const googleFormFrame = document.getElementById('googleFormFrame');
+
+  function setAdmissionTab(tab) {
+    modalTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-modal-tab') === tab));
+    paneQuick?.classList.toggle('active', tab === 'quick');
+    paneFull?.classList.toggle('active', tab === 'full');
+    if (tab === 'full' && googleFormFrame && !googleFormFrame.getAttribute('src')) {
+      googleFormFrame.setAttribute('src', googleFormFrame.getAttribute('data-src') || '');
+    }
+  }
+
+  modalTabs.forEach(tabBtn => {
+    tabBtn.addEventListener('click', () => setAdmissionTab(tabBtn.getAttribute('data-modal-tab')));
+  });
 
   document.querySelectorAll('.persona-option').forEach(option => {
     option.addEventListener('click', () => {
       const mode = option.getAttribute('data-persona');
       if (mode === 'child') {
         heroSubtitle.textContent = 'Kids Semi-Classical Dance Coaching (Ages 5+)';
-        heroDesc.textContent = 'Warm, structured 45–60 minute semi-classical sessions for children ages 5+. Young dancers build focus, expressive confidence, and love for Indian grace.';
         personaStatusLabel.textContent = 'Kids Semi-Classical Track (Ages 5+)';
+        if (modalTrackBadge) modalTrackBadge.innerHTML = 'Selected Track: <strong>Kids Semi-Classical (Ages 5+)</strong>';
         if (trialTrackSelect) trialTrackSelect.selectedIndex = 0;
-        showToast('Personalised for Kids Semi-Classical Coaching');
+        showToast('Kids Track selected — opening admission form!');
       } else {
         heroSubtitle.textContent = 'Adult Semi-Classical Dance Coaching';
-        heroDesc.textContent = 'Relaxed, supportive semi-classical classes crafted for teen and adult beginners. Learn expressive abhinaya, fluid turns, and beautiful choreographies at your own pace.';
         personaStatusLabel.textContent = 'Adult Learner Track (Beginners Welcome)';
+        if (modalTrackBadge) modalTrackBadge.innerHTML = 'Selected Track: <strong>Adult Learner (Beginners Welcome)</strong>';
         if (trialTrackSelect) trialTrackSelect.selectedIndex = 1;
-        showToast('Personalised for Adult Semi-Classical Coaching');
+        showToast('Adult Track selected — opening admission form!');
       }
+      sessionStorage.setItem('lt_persona_seen', '1');
       closeModal('personaModal');
+      setAdmissionTab('quick');
+      document.getElementById('trialReadyBox')?.setAttribute('hidden', '');
+      openModal('trialModal');
     });
   });
 
@@ -378,30 +413,106 @@ document.addEventListener('DOMContentLoaded', () => {
   if (progressStack) progressObserver.observe(progressStack);
 
   /* ------------------------------------------------------------------------
-     13. Form Handlers & WhatsApp Placeholder Feedback
+     13. Masked Phone Reveal, WhatsApp & Official Google Form Integration
      ------------------------------------------------------------------------ */
+  // Phone assembled dynamically to reduce casual scraping (+91 86104 52001)
+  const phoneParts = ['86104', '52001'];
+  const fullDisplay = `+91 ${phoneParts[0]} ${phoneParts[1]}`;
+  const rawDigits = `91${phoneParts[0]}${phoneParts[1]}`;
+  let phoneRevealed = false;
+
+  document.querySelectorAll('[data-reveal-phone]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      phoneRevealed = !phoneRevealed;
+      document.querySelectorAll('[data-phone-display]').forEach(el => {
+        el.textContent = phoneRevealed ? fullDisplay : '+91 861•• ••001';
+      });
+      document.querySelectorAll('[data-reveal-phone]').forEach(b => {
+        b.textContent = b.classList.contains('inline-reveal-btn')
+          ? (phoneRevealed ? '(hide)' : '(reveal)')
+          : (phoneRevealed ? 'Hide' : 'Reveal');
+      });
+      document.querySelectorAll('[data-call-phone]').forEach(link => {
+        if (phoneRevealed) {
+          link.href = `tel:+${rawDigits}`;
+          link.hidden = false;
+        } else {
+          link.hidden = true;
+        }
+      });
+    });
+  });
+
+  // Official Google Admission Form pre-fill helper (all required fields completed directly in Google Form)
+  const GOOGLE_FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfFHhwhcutx6MYKNOyzD4Tof6nCEQbWzjexa09ArC0r-6catw/viewform';
+  const ENTRY = {
+    name: 'entry.1352913978',
+    phone: 'entry.1058826591',
+    email: 'entry.304784475',
+    schedule: 'entry.1918912515',
+    notes: 'entry.692393080'
+  };
+
+  function buildPrefilledGoogleFormUrl({ name, phone, email, schedule, notes }) {
+    const params = new URLSearchParams({ usp: 'pp_url' });
+    if (name) params.set(ENTRY.name, name);
+    if (phone) params.set(ENTRY.phone, phone);
+    if (email) params.set(ENTRY.email, email);
+    if (schedule) params.set(ENTRY.schedule, schedule);
+    if (notes) params.set(ENTRY.notes, notes);
+    return `${GOOGLE_FORM_VIEW_URL}?${params.toString()}`;
+  }
+
   document.getElementById('contactForm')?.addEventListener('submit', e => {
     e.preventDefault();
-    const name = document.getElementById('cName')?.value.trim() || 'Dancer';
-    showToast(`Thank you, ${name}! Admission inquiry noted (contact: xxxx@xxxx.com).`);
+    const name = document.getElementById('cName')?.value.trim() || '';
+    const phone = document.getElementById('cPhone')?.value.trim() || '';
+    const email = document.getElementById('cEmail')?.value.trim() || '';
+    const schedule = document.getElementById('cSchedule')?.value || '';
+    const notes = document.getElementById('cNotes')?.value.trim() || '';
+    const url = buildPrefilledGoogleFormUrl({ name, phone, email, schedule, notes });
+    const box = document.getElementById('contactReadyBox');
+    const link = document.getElementById('contactReadyLink');
+    if (link) link.href = url;
+    if (box) box.hidden = false;
+    window.open(url, '_blank', 'noopener');
+    showToast(`Google Admission Form ready for ${name || 'you'}!`);
     e.target.reset();
   });
 
   document.getElementById('trialForm')?.addEventListener('submit', e => {
     e.preventDefault();
-    const name = document.getElementById('tName')?.value.trim() || 'Dancer';
-    closeModal('trialModal');
-    showToast(`Namaste ${name}! Your semi-classical batch inquiry has been recorded.`);
-    e.target.reset();
+    const name = document.getElementById('tName')?.value.trim() || '';
+    const phone = document.getElementById('tPhone')?.value.trim() || '';
+    const email = document.getElementById('tEmail')?.value.trim() || '';
+    const schedule = document.getElementById('tTrack')?.value || '';
+    const url = buildPrefilledGoogleFormUrl({
+      name,
+      phone,
+      email,
+      schedule,
+      notes: `Selected track: ${personaStatusLabel?.textContent || 'All Learners'}.`
+    });
+    const box = document.getElementById('trialReadyBox');
+    const link = document.getElementById('trialReadyLink');
+    if (link) link.href = url;
+    if (box) box.hidden = false;
+    window.open(url, '_blank', 'noopener');
+    showToast(`Click "Open Pre-Filled Google Form" to finish!`);
   });
 
   document.getElementById('newsletterForm')?.addEventListener('submit', e => {
     e.preventDefault();
-    showToast('Subscribed to Lasyataranga batch updates & recitals!');
+    const emailInput = e.target.querySelector('input[type="email"]');
+    const email = emailInput?.value.trim() || '';
+    const url = buildPrefilledGoogleFormUrl({ email, notes: 'Subscribed for batch updates & recitals.' });
+    window.open(url, '_blank', 'noopener');
+    showToast('Opening Google Form to register your email for updates!');
     e.target.reset();
   });
 
   document.getElementById('whatsappBtn')?.addEventListener('click', () => {
-    showToast('WhatsApp contact placeholder: +91 XXXXX XXXXX');
+    const msg = encodeURIComponent('Namaste! I would like to inquire about semi-classical dance coaching at Lasyataranga Dance Academy.');
+    window.open(`https://wa.me/${rawDigits}?text=${msg}`, '_blank', 'noopener');
   });
 });
