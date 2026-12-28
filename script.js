@@ -443,7 +443,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Official Google Admission Form pre-fill helper (all required fields completed directly in Google Form)
+  // Paste your deployed Google Apps Script Web App URL (/exec) below to save
+  // every inquiry directly to Google Sheets AND email lasyatarangadanceacademy@gmail.com
+  const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyN2ADniAqBq2z6u9s4mcgj5hrpgFvdfWWdWGLKjTrcpBATRdfk5fZbHFlbr7H0oI_g/exec';
+
+  async function saveToSheetAndEmail(payload) {
+    if (!GOOGLE_SHEET_WEBHOOK_URL) return false;
+    try {
+      await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  // Official Google Admission Form pre-fill helper (also offered after saving!)
   const GOOGLE_FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfFHhwhcutx6MYKNOyzD4Tof6nCEQbWzjexa09ArC0r-6catw/viewform';
   const ENTRY = {
     name: 'entry.1352913978',
@@ -463,51 +482,116 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${GOOGLE_FORM_VIEW_URL}?${params.toString()}`;
   }
 
-  document.getElementById('contactForm')?.addEventListener('submit', e => {
+  document.getElementById('contactForm')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const name = document.getElementById('cName')?.value.trim() || '';
-    const phone = document.getElementById('cPhone')?.value.trim() || '';
-    const email = document.getElementById('cEmail')?.value.trim() || '';
-    const schedule = document.getElementById('cSchedule')?.value || '';
-    const notes = document.getElementById('cNotes')?.value.trim() || '';
-    const url = buildPrefilledGoogleFormUrl({ name, phone, email, schedule, notes });
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn?.textContent || 'Continue to Admission Form →';
+    const payload = {
+      source: 'On-Page Admission Inquiry',
+      track: personaStatusLabel?.textContent || 'All Learners',
+      name: document.getElementById('cName')?.value.trim() || '',
+      phone: document.getElementById('cPhone')?.value.trim() || '',
+      email: document.getElementById('cEmail')?.value.trim() || '',
+      schedule: document.getElementById('cSchedule')?.value || '',
+      notes: document.getElementById('cNotes')?.value.trim() || ''
+    };
+    const url = buildPrefilledGoogleFormUrl(payload);
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+    }
+    const savedDirectly = await saveToSheetAndEmail(payload);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+
     const box = document.getElementById('contactReadyBox');
     const link = document.getElementById('contactReadyLink');
     if (link) link.href = url;
-    if (box) box.hidden = false;
-    window.open(url, '_blank', 'noopener');
-    showToast(`Google Admission Form ready for ${name || 'you'}!`);
-    e.target.reset();
+    if (box) {
+      box.querySelector('strong').textContent = savedDirectly
+        ? 'Inquiry received! Thank you.'
+        : 'Your pre-filled admission link is ready!';
+      box.querySelector('p').textContent = savedDirectly
+        ? 'We saved your details and notified our team. You can also complete the full Google Admission Form below:'
+        : 'Click below to complete and submit the official Google Form:';
+      box.hidden = false;
+    }
+    if (!savedDirectly) window.open(url, '_blank', 'noopener');
+    showToast(savedDirectly
+      ? `Thank you, ${payload.name || 'dancer'}! Your inquiry was sent.`
+      : `Google Admission Form ready for ${payload.name || 'you'}!`);
+    form.reset();
   });
 
-  document.getElementById('trialForm')?.addEventListener('submit', e => {
+  document.getElementById('trialForm')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const name = document.getElementById('tName')?.value.trim() || '';
-    const phone = document.getElementById('tPhone')?.value.trim() || '';
-    const email = document.getElementById('tEmail')?.value.trim() || '';
-    const schedule = document.getElementById('tTrack')?.value || '';
-    const url = buildPrefilledGoogleFormUrl({
-      name,
-      phone,
-      email,
-      schedule,
-      notes: `Selected track: ${personaStatusLabel?.textContent || 'All Learners'}.`
-    });
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn?.textContent || 'Continue to Google Form →';
+    const payload = {
+      source: 'Enroll Now Modal (Quick Inquiry)',
+      track: personaStatusLabel?.textContent || 'All Learners',
+      name: document.getElementById('tName')?.value.trim() || '',
+      phone: document.getElementById('tPhone')?.value.trim() || '',
+      email: document.getElementById('tEmail')?.value.trim() || '',
+      schedule: document.getElementById('tTrack')?.value || '',
+      notes: `Submitted via Enroll Now popup (${personaStatusLabel?.textContent || 'All Learners'}).`
+    };
+    const url = buildPrefilledGoogleFormUrl(payload);
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+    }
+    const savedDirectly = await saveToSheetAndEmail(payload);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+
     const box = document.getElementById('trialReadyBox');
     const link = document.getElementById('trialReadyLink');
     if (link) link.href = url;
-    if (box) box.hidden = false;
-    window.open(url, '_blank', 'noopener');
-    showToast(`Click "Open Pre-Filled Google Form" to finish!`);
+    if (box) {
+      box.querySelector('strong').textContent = savedDirectly
+        ? 'Inquiry received! Thank you.'
+        : 'Your details are ready!';
+      box.querySelector('p').textContent = savedDirectly
+        ? 'We saved your details and notified our team. You can also complete the full Google Admission Form below:'
+        : 'Click below to open your pre-filled Google Admission Form and complete submission:';
+      box.hidden = false;
+    }
+    if (!savedDirectly) window.open(url, '_blank', 'noopener');
+    showToast(savedDirectly
+      ? `Thank you, ${payload.name || 'dancer'}! Your inquiry was sent.`
+      : 'Click "Open Pre-Filled Google Form" to finish!');
+    if (savedDirectly) form.reset();
   });
 
-  document.getElementById('newsletterForm')?.addEventListener('submit', e => {
+  document.getElementById('newsletterForm')?.addEventListener('submit', async e => {
     e.preventDefault();
     const emailInput = e.target.querySelector('input[type="email"]');
     const email = emailInput?.value.trim() || '';
-    const url = buildPrefilledGoogleFormUrl({ email, notes: 'Subscribed for batch updates & recitals.' });
-    window.open(url, '_blank', 'noopener');
-    showToast('Opening Google Form to register your email for updates!');
+    const payload = {
+      source: 'Footer Newsletter Subscribe',
+      track: personaStatusLabel?.textContent || 'All Learners',
+      name: '',
+      phone: '',
+      email,
+      schedule: '',
+      notes: 'Subscribed for batch updates & recitals.'
+    };
+    const savedDirectly = await saveToSheetAndEmail(payload);
+    if (!savedDirectly) {
+      window.open(buildPrefilledGoogleFormUrl(payload), '_blank', 'noopener');
+    }
+    showToast(savedDirectly
+      ? 'Subscribed! We saved your email for batch updates.'
+      : 'Opening Google Form to register your email for updates!');
     e.target.reset();
   });
 
